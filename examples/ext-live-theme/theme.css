@@ -1,0 +1,17 @@
+.rl-topbar {
+  backdrop-filter: blur(10px);
+}
+
+.rl-shelf-item {
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.rl-shelf-item:active {
+  transform: scale(0.985);
+}
+
+.rl-badge {
+  border: 1px solid var(--rl-accent);
+  color: var(--rl-accent);
+  background: transparent;
+}

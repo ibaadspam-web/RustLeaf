@@ -1,0 +1,22 @@
+[package]
+name = "rust-core"
+version = "5.0.0"
+edition = "2021"
+authors = ["K"]
+description = "RustLeaf v5.0.0 native engine (storage, book parsing, search, extension verification)"
+
+[lib]
+name = "rustreader"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jni = "0.21.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+quick-xml = "0.37"
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+pulldown-cmark = { version = "0.12", default-features = false }
+thiserror = "2"

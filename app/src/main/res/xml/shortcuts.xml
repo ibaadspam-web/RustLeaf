@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:shortcutId="safe_mode"
+        android:shortcutLongLabel="Safe Mode (Disable Extensions)"
+        android:shortcutShortLabel="Safe Mode">
+        <intent
+            android:action="com.k.rustreader.ACTION_SAFE_MODE"
+            android:targetClass="com.k.rustreader.MainActivity"
+            android:targetPackage="com.k.rustreader">
+            <extra
+                android:name="safe_mode"
+                android:value="true" />
+        </intent>
+    </shortcut>
+</shortcuts>

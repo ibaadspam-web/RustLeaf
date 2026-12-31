@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 1,
+  "id": "k.shelf-cards",
+  "name": "Shelf Cover Grid",
+  "version": "1.0.0",
+  "author": "K",
+  "description": "Replaces the built-in Shelf route in place with a 2-column cover-grid, format filter chips, and sort controls.",
+  "entry": "main.js",
+  "styles": [],
+  "loadOrder": 110,
+  "requires": [],
+  "permissions": [
+    "ui:replaceRoutes",
+    "ui:slots",
+    "library:read",
+    "library:write",
+    "theme:css"
+  ],
+  "netHosts": []
+}

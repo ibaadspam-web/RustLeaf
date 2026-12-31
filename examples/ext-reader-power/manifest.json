@@ -1,0 +1,19 @@
+{
+  "manifestVersion": 1,
+  "id": "k.reader-power",
+  "name": "Reader Power Pack",
+  "version": "1.0.0",
+  "author": "K",
+  "description": "Adds reading-time header, Copy Quote + Source selection action, and volume-key page turning.",
+  "entry": "main.js",
+  "styles": [],
+  "loadOrder": 120,
+  "requires": [],
+  "permissions": [
+    "chapter:transform",
+    "ui:slots",
+    "system:clipboard",
+    "system:hardware"
+  ],
+  "netHosts": []
+}

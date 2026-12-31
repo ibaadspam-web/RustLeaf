@@ -1,0 +1,18 @@
+{
+  "manifestVersion": 1,
+  "id": "k.live-theme",
+  "name": "Live Slate & Amber Theme",
+  "version": "1.0.0",
+  "author": "K",
+  "description": "Restyles the live RustLeaf host UI and Android system bars with a toggle between two palettes.",
+  "entry": "main.js",
+  "styles": ["theme.css"],
+  "loadOrder": 100,
+  "requires": [],
+  "permissions": [
+    "theme:css",
+    "ui:slots",
+    "system:bars"
+  ],
+  "netHosts": []
+}
