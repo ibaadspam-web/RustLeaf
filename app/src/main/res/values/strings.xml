@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RustLeaf</string>
+    <string name="shortcut_safe_mode_short">Safe Mode</string>
+    <string name="shortcut_safe_mode_long">Safe Mode (Disable Extensions)</string>
+</resources>
