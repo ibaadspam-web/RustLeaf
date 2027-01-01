@@ -64,25 +64,32 @@ class RustLeafKernel {
       },
       confirm({ title = 'Confirm', message = '', confirmText = 'OK', cancelText = 'Cancel' }) {
         return new Promise((resolve) => {
+          let settled = false;
+          const finish = (val) => {
+            if (settled) return;
+            settled = true;
+            resolve(val);
+          };
           const close = self.ui.openModal({
             title,
             render(body) {
               const p = document.createElement('p');
+              p.style.whiteSpace = 'pre-wrap';
               p.textContent = message;
               body.appendChild(p);
               const actions = document.createElement('div');
               actions.style.cssText = 'display:flex;justify-content:flex-end;gap:8px;margin-top:16px;';
               const cancelBtn = document.createElement('button');
               cancelBtn.textContent = cancelText;
-              cancelBtn.onclick = () => { close(); resolve(false); };
+              cancelBtn.onclick = () => { finish(false); close(); };
               const okBtn = document.createElement('button');
               okBtn.className = 'rl-btn-primary';
               okBtn.textContent = confirmText;
-              okBtn.onclick = () => { close(); resolve(true); };
+              okBtn.onclick = () => { finish(true); close(); };
               actions.append(cancelBtn, okBtn);
               body.appendChild(actions);
             },
-            onClose: () => resolve(false),
+            onClose: () => finish(false),
           });
         });
       },
