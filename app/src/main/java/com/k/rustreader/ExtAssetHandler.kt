@@ -1,5 +1,6 @@
 package com.k.rustreader
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
@@ -11,6 +12,32 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileInputStream
 import java.util.concurrent.ConcurrentHashMap
+
+class AssetDirHandler(
+    private val context: Context,
+    private val assetPrefix: String
+) : WebViewAssetLoader.PathHandler {
+
+    override fun handle(path: String): WebResourceResponse? {
+        return try {
+            val clean = path.trimStart('/')
+            if (clean.isEmpty() || clean.contains("..") || clean.contains('\u0000')) {
+                return null
+            }
+            val fullPath = if (assetPrefix.isEmpty()) clean else "$assetPrefix/$clean"
+            val stream = context.assets.open(fullPath)
+            val mime = guessMime(clean)
+            val resp = WebResourceResponse(mime, "UTF-8", stream)
+            resp.responseHeaders = mapOf(
+                "Access-Control-Allow-Origin" to "https://appassets.androidplatform.net",
+                "Cache-Control" to "no-store"
+            )
+            resp
+        } catch (_: Exception) {
+            null
+        }
+    }
+}
 
 class ExtAssetHandler(
     private val baseDir: File,
@@ -27,7 +54,6 @@ class ExtAssetHandler(
             val target = File(canonicalBase, cleanPath).canonicalFile
 
             if (allowExtPrefix) {
-                // Ensure /ext/<extId>/... cannot traverse out of its own extension directory
                 val firstSeg = cleanPath.substringBefore('/')
                 if (firstSeg.isEmpty() || firstSeg.startsWith('.')) return forbidden()
                 val extRoot = File(canonicalBase, firstSeg).canonicalFile
@@ -55,27 +81,6 @@ class ExtAssetHandler(
         }
     }
 
-    private fun guessMime(name: String): String {
-        val ext = name.substringAfterLast('.', "").lowercase()
-        return when (ext) {
-            "js", "mjs" -> "application/javascript"
-            "css" -> "text/css"
-            "html", "htm" -> "text/html"
-            "xhtml" -> "application/xhtml+xml"
-            "json" -> "application/json"
-            "svg" -> "image/svg+xml"
-            "png" -> "image/png"
-            "jpg", "jpeg" -> "image/jpeg"
-            "webp" -> "image/webp"
-            "gif" -> "image/gif"
-            "woff2" -> "font/woff2"
-            "woff" -> "font/woff"
-            "ttf" -> "font/ttf"
-            "otf" -> "font/otf"
-            else -> MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "application/octet-stream"
-        }
-    }
-
     private fun forbidden() = WebResourceResponse(
         "text/plain",
         "UTF-8",
@@ -95,11 +100,31 @@ class ExtAssetHandler(
     )
 }
 
+internal fun guessMime(name: String): String {
+    val ext = name.substringAfterLast('.', "").lowercase()
+    return when (ext) {
+        "js", "mjs" -> "application/javascript"
+        "css" -> "text/css"
+        "html", "htm" -> "text/html"
+        "xhtml" -> "application/xhtml+xml"
+        "json" -> "application/json"
+        "svg" -> "image/svg+xml"
+        "png" -> "image/png"
+        "jpg", "jpeg" -> "image/jpeg"
+        "webp" -> "image/webp"
+        "gif" -> "image/gif"
+        "woff2" -> "font/woff2"
+        "woff" -> "font/woff"
+        "ttf" -> "font/ttf"
+        "otf" -> "font/otf"
+        else -> MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "application/octet-stream"
+    }
+}
+
 class PdfPageHandler(private val booksDir: File) : WebViewAssetLoader.PathHandler {
     private val cache = ConcurrentHashMap<String, ByteArray>()
 
     override fun handle(path: String): WebResourceResponse? {
-        // Expected: <bookId>/<pageIndex>.png  OR  <bookId>/meta.json
         return try {
             val parts = path.trimStart('/').split('/')
             if (parts.size != 2) return null

@@ -71,7 +71,7 @@ class MainActivity : AppCompatActivity() {
 
         val assetLoader = WebViewAssetLoader.Builder()
             .setDomain("appassets.androidplatform.net")
-            .addPathHandler("/www/", WebViewAssetLoader.AssetsPathHandler(this))
+            .addPathHandler("/www/", AssetDirHandler(this, "www"))
             .addPathHandler("/ext/", ExtAssetHandler(File(filesDir, "extensions"), allowExtPrefix = true))
             .addPathHandler("/books/", ExtAssetHandler(File(filesDir, "books"), allowExtPrefix = true))
             .addPathHandler("/covers/", ExtAssetHandler(File(filesDir, "covers"), allowExtPrefix = false))
